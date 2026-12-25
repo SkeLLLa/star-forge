@@ -81,7 +81,7 @@ jobs:
           test -n "${v}"
           echo "version=${v}" >> "${GITHUB_OUTPUT}"
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ steps.rust.outputs.version }}
           components: clippy,rustfmt
@@ -127,7 +127,7 @@ jobs:
           test -n "${v}"
           echo "version=${v}" >> "${GITHUB_OUTPUT}"
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ steps.rust.outputs.version }}
           cache: false
@@ -138,7 +138,7 @@ jobs:
         uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
 
       - name: Install cargo-binstall
-        uses: cargo-bins/cargo-binstall@5885714d0a40a14b2535c6ffc051fd8e49aa9665 # v1.27.0
+        uses: cargo-bins/cargo-binstall@61bf47cba4e290bf1ba43faad383b29f44f7e5c6 # v1.30.0
 
       # Install via cargo-binstall like release-plz/action does: it picks the gnu build, while
       # install-action only ships musl builds, which fail parsing the changelog template since
@@ -237,7 +237,7 @@ jobs:
           test -n "${v}"
           echo "version=${v}" >> "${GITHUB_OUTPUT}"
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ steps.rust.outputs.version }}
           target: ${{ env.TARGET }},${{ env.MUSL_TARGET }}
@@ -342,7 +342,7 @@ jobs:
       contents: read
       pages: write # publish.yml's deploy job declares it; deploy is false here
       id-token: write
-    uses: ziptie-soft/pkg-pages/.github/workflows/publish.yml@3490cd5955c17ab9ec0e460b905a8ee079c5bc9f # v2.0.0
+    uses: ziptie-soft/pkg-pages/.github/workflows/publish.yml@04db37832ba76b2628af26756dbbed25fa9d94f6 # v2.1.0
     with:
       version: ${{ needs.release.outputs.version }}
       tag: ${{ needs.release.outputs.tag_name }}
@@ -422,7 +422,7 @@ jobs:
           test -n "${v}"
           echo "version=${v}" >> "${GITHUB_OUTPUT}"
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ steps.rust.outputs.version }}
           target: ${{ env.TARGET }}
@@ -521,7 +521,7 @@ jobs:
           test -n "${v}"
           echo "version=${v}" >> "${GITHUB_OUTPUT}"
       - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ steps.rust.outputs.version }}
           target: ${{ env.TARGET }}
@@ -834,7 +834,7 @@ jobs:
 
       - name: Sign packslip manifest
         id: packslip
-        uses: jdx/packslip@e0340e0c1d10c90a434de2b90f3a1ba345923564 # v1.11.4
+        uses: jdx/packslip@9c99dc0dc4b5607684826dfbb1ffbb1cb27f2041 # v1.12.1
         with:
           artifacts: dist/star-forge-*-unknown-linux-*.tar.gz dist/star-forge-*-apple-darwin.tar.gz
           bin: stfgd stfg
@@ -897,7 +897,7 @@ jobs:
     steps:
       # The version .mise.toml pins, as users of `packslip install` run it.
       - name: Install packslip
-        uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: packslip@1.11.3
 
